@@ -1,0 +1,7 @@
+{
+    "target": "examples/Dockerfile.good",
+    "scan_time": "2026-05-03T05:26:43.131341Z",
+    "risk_score": 100,
+    "total_findings": 0,
+    "findings": []
+}

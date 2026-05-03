@@ -1,0 +1,32 @@
+{
+    "target": "examples/Dockerfile.bad",
+    "scan_time": "2026-05-03T05:23:56.978340Z",
+    "risk_score": 73,
+    "total_findings": 4,
+    "findings": [
+        {
+            "severity": "HIGH",
+            "title": "Base image uses latest tag",
+            "description": "Using the latest tag makes builds unpredictable and can introduce untested changes.",
+            "recommendation": "Use a fixed version tag, for example ubuntu:22.04."
+        },
+        {
+            "severity": "HIGH",
+            "title": "Container may run as root",
+            "description": "Running containers as root increases the impact of a container escape or compromise.",
+            "recommendation": "Create and use a non-root user with the USER instruction."
+        },
+        {
+            "severity": "MEDIUM",
+            "title": "SSH port exposed",
+            "description": "Containers usually should not expose SSH. Access should be done through orchestration/logging tools.",
+            "recommendation": "Remove EXPOSE 22 unless strictly required."
+        },
+        {
+            "severity": "LOW",
+            "title": "APT cache not cleaned",
+            "description": "Leaving package manager cache increases image size and may leave unnecessary metadata.",
+            "recommendation": "Add rm -rf /var/lib/apt/lists/* after apt-get install."
+        }
+    ]
+}

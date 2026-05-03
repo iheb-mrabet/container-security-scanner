@@ -1,0 +1,20 @@
+{
+    "target": "bad-container-test",
+    "scan_time": "2026-05-03T05:37:10.570180Z",
+    "risk_score": 85,
+    "total_findings": 2,
+    "findings": [
+        {
+            "severity": "HIGH",
+            "title": "Image runs as root",
+            "description": "The image does not define a safe non-root user.",
+            "recommendation": "Add a non-root USER instruction in the Dockerfile."
+        },
+        {
+            "severity": "MEDIUM",
+            "title": "Image exposes SSH port",
+            "description": "The image exposes port 22, which is usually unnecessary for containers.",
+            "recommendation": "Remove SSH exposure unless absolutely required."
+        }
+    ]
+}

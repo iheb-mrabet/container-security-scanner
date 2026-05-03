@@ -1,0 +1,38 @@
+{
+    "target": "examples/Dockerfile.bad",
+    "scan_time": "2026-05-03T05:25:32.774273Z",
+    "risk_score": 71,
+    "total_findings": 5,
+    "findings": [
+        {
+            "severity": "HIGH",
+            "title": "Base image is not pinned",
+            "description": "The Dockerfile uses an unpinned or latest base image, which can make builds unpredictable.",
+            "recommendation": "Use a fixed image version such as ubuntu:22.04 or python:3.12-slim."
+        },
+        {
+            "severity": "HIGH",
+            "title": "Container explicitly runs as root",
+            "description": "Running as root increases the impact of a container compromise.",
+            "recommendation": "Create a non-root user and use USER appuser."
+        },
+        {
+            "severity": "MEDIUM",
+            "title": "SSH port exposed",
+            "description": "Containers usually should not expose SSH.",
+            "recommendation": "Remove EXPOSE 22 unless strictly required."
+        },
+        {
+            "severity": "LOW",
+            "title": "No WORKDIR defined",
+            "description": "Without WORKDIR, commands may run from unexpected directories.",
+            "recommendation": "Define WORKDIR /app or another explicit application directory."
+        },
+        {
+            "severity": "LOW",
+            "title": "APT cache not cleaned",
+            "description": "Leaving package manager cache increases image size.",
+            "recommendation": "Add rm -rf /var/lib/apt/lists/* after apt-get install."
+        }
+    ]
+}

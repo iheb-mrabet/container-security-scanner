@@ -1,0 +1,14 @@
+{
+    "target": "registry",
+    "scan_time": "2026-05-03T05:38:12.444274Z",
+    "risk_score": 90,
+    "total_findings": 1,
+    "findings": [
+        {
+            "severity": "HIGH",
+            "title": "Container runs as root",
+            "description": "The running container uses root or has no non-root user defined.",
+            "recommendation": "Run the container with --user or define USER in the Dockerfile."
+        }
+    ]
+}

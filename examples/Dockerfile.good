@@ -1,0 +1,16 @@
+FROM ubuntu:22.04
+
+RUN apt-get update && apt-get install -y curl=7.* \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN useradd -m appuser
+
+WORKDIR /app
+
+COPY . /app
+
+USER appuser
+
+EXPOSE 8080
+
+CMD ["bash"]

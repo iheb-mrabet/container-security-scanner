@@ -1,0 +1,19 @@
+{
+    "target": "jenkins-devsecops",
+    "scan_time": "2026-05-03T05:41:14.734575Z",
+    "risk_score": 90,
+    "total_findings": 1,
+    "severity_summary": {
+        "HIGH": 1,
+        "MEDIUM": 0,
+        "LOW": 0
+    },
+    "findings": [
+        {
+            "severity": "HIGH",
+            "title": "Docker socket mounted",
+            "description": "Mounting docker.sock can allow container-to-host control.",
+            "recommendation": "Do not mount /var/run/docker.sock unless strictly necessary."
+        }
+    ]
+}

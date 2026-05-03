@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Container Security Scanner Report</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background: #f4f6f8;
+            color: #222;
+        }
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        h1 {
+            color: #111;
+        }
+        .score {
+            font-size: 32px;
+            font-weight: bold;
+        }
+        .finding {
+            background: #fff;
+            border-left: 6px solid #d9534f;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+        }
+        .safe {
+            color: green;
+            font-weight: bold;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        td, th {
+            border: 1px solid #ddd;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Container Security Scanner Report</h1>
+        <p><strong>Target:</strong> examples/Dockerfile.bad</p>
+        <p><strong>Scan time:</strong> 2026-05-03T05:48:56.204809Z</p>
+        <p class="score">Risk Score: 71/100</p>
+    </div>
+
+    <div class="card">
+        <h2>Severity Summary</h2>
+        <table>
+            <tr>
+                <th>High</th>
+                <th>Medium</th>
+                <th>Low</th>
+                <th>Total</th>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>1</td>
+                <td>2</td>
+                <td>5</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2>Findings</h2>
+        
+            <div class="finding">
+                <h3>HIGH - Base image is not pinned</h3>
+                <p><strong>Description:</strong> The Dockerfile uses an unpinned or latest base image, which can make builds unpredictable.</p>
+                <p><strong>Recommendation:</strong> Use a fixed image version such as ubuntu:22.04 or python:3.12-slim.</p>
+            </div>
+            
+            <div class="finding">
+                <h3>HIGH - Container explicitly runs as root</h3>
+                <p><strong>Description:</strong> Running as root increases the impact of a container compromise.</p>
+                <p><strong>Recommendation:</strong> Create a non-root user and use USER appuser.</p>
+            </div>
+            
+            <div class="finding">
+                <h3>MEDIUM - SSH port exposed</h3>
+                <p><strong>Description:</strong> Containers usually should not expose SSH.</p>
+                <p><strong>Recommendation:</strong> Remove EXPOSE 22 unless strictly required.</p>
+            </div>
+            
+            <div class="finding">
+                <h3>LOW - No WORKDIR defined</h3>
+                <p><strong>Description:</strong> Without WORKDIR, commands may run from unexpected directories.</p>
+                <p><strong>Recommendation:</strong> Define WORKDIR /app or another explicit application directory.</p>
+            </div>
+            
+            <div class="finding">
+                <h3>LOW - APT cache not cleaned</h3>
+                <p><strong>Description:</strong> Leaving package manager cache increases image size.</p>
+                <p><strong>Recommendation:</strong> Add rm -rf /var/lib/apt/lists/* after apt-get install.</p>
+            </div>
+            
+    </div>
+</body>
+</html>
